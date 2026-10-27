@@ -143,11 +143,23 @@ python e2e/activate_auto.py
 
 ```
 ├── README.md
-├── keygen/kg.py            # 注册机（含客户端 validate 模拟自检）
-├── patch/patch_2113.py     # 特征码补丁器
-├── e2e/activate_auto.py    # UI 自动化全流程（托盘→离线激活→粘码→验证）
-├── docs/analysis.md        # 逆向分析记录（定位方法 + 差异点）
+├── keygen/kg.py                 # 注册机（pynacl 版，含客户端 validate 模拟自检）
+├── keygen/kg_standalone.py      # 注册机（零依赖版，内嵌纯 Python Ed25519）
+├── patch/patch_2113.py          # 特征码补丁器
+├── e2e/activate_auto.py         # UI 自动化全流程（托盘→离线激活→粘码→验证）
+└── docs/
+    ├── analysis.md              # 逆向分析记录（链路 / 定位方法 / 字段约束）
+    ├── 用户使用手册.md           # 面向普通用户：四步激活 + FAQ
+    └── 开发者文档.md             # 面向开发者：架构 / 接口 / 新版本适配
 ```
+
+## 文档索引
+
+| 你的身份 | 看哪份 |
+|---|---|
+| 只想用上专业版 | [docs/用户使用手册.md](docs/用户使用手册.md) |
+| 要复现/改代码/适配新版本 | [docs/开发者文档.md](docs/开发者文档.md) |
+| 想知道原理 | [docs/analysis.md](docs/analysis.md) |
 
 ## License
 
@@ -159,10 +171,9 @@ MIT
 
 | 资产 | 说明 |
 |---|---|
-| Snipaste-2.11.3-Pro-Portable.zip | 全套便携包: 已打补丁的 Snipaste 2.11.3 + SnipasteKeygen.exe + 快速使用说明.txt, 解压即用 |
+| Snipaste-2.11.3-Pro-Portable.zip | 全套便携包: 已打补丁的 Snipaste 2.11.3 + SnipasteKeygen.exe + 用户手册, 解压即用 |
 | SnipasteKeygen.exe | 免 Python 的注册机单文件(零依赖, 在你的机器上运行生成本机授权码) |
 | Snipaste-2.11.3-x64-patched.exe | 已打补丁的 Snipaste.exe 单文件, 替换官方包同名文件即可 |
 
-三步走: 解压 → 跑 \SnipasteKeygen.exe\（确认末行 \[模拟客户端 validate] = 0 (OK)\）→ Snipaste 托盘菜单
-alidate = 0 (OK)) → Snipaste 托盘菜单
+三步走: 解压 → 跑 `SnipasteKeygen.exe`（确认末行 `[模拟客户端 validate] = 0 (OK)`）→ Snipaste 托盘菜单
 「解锁专业版 → 离线激活」粘贴授权码 → 重启。授权码绑定本机, 换机重跑 keygen。
