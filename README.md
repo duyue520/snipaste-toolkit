@@ -166,3 +166,10 @@ MIT
 三步走: 解压 → 跑 \SnipasteKeygen.exe\（确认末行 \[模拟客户端 validate] = 0 (OK)\）→ Snipaste 托盘菜单
 alidate = 0 (OK)) → Snipaste 托盘菜单
 「解锁专业版 → 离线激活」粘贴授权码 → 重启。授权码绑定本机, 换机重跑 keygen。
+
+
+## 致谢
+
+本项目从 [LINUX DO](https://linux.do/) 社区起步，感谢社区佬友的交流与支持。
+
+<a href="https://linux.do/" target="_blank">LINUX DO</a>
