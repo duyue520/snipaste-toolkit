@@ -1,10 +1,10 @@
-﻿# snipping-toolkit
+# Snipaste 2.11.3 离线激活补丁 + 注册机
 
-桌面截图标注工具（Windows x64）的离线授权机制兼容性研究：授权码格式分析、
-签名校验链路还原、最小化补丁验证，以及配套的授权数据生成工具与端到端验证脚本。
+对 Snipaste 2.11.3 (x64) 离线授权体系的完整逆向实现：一个 3 字节特征码补丁 + 一个自包含注册机，
+在本机真实 UI 上完成离线激活并重启持久化为专业版。
 
-> 本项目为授权环境下的软件兼容性研究记录，样本与产物仅用于本地技术分析。
-> 相关软件版权归原作者所有，商业使用请购买正版授权。
+> 本项目为授权环境下的逆向研究记录，样本与产物仅用于本地兼容性分析。Snipaste 是优秀的产品，
+> 商用请[购买正版授权](https://zh.snipaste.com/download.html)。
 
 ## 效果
 
@@ -15,7 +15,7 @@ Snipaste 2 专业版已激活
 感谢您的支持！现在重启即可享受专业版~
 ```
 
-重启后托盘显示 `目标程序 专业版 (桌面版)`。
+重启后托盘显示 `Snipaste 2.11.3 专业版 (桌面版)`。
 
 ## 原理
 
@@ -143,23 +143,11 @@ python e2e/activate_auto.py
 
 ```
 ├── README.md
-├── keygen/kg.py                 # 注册机（pynacl 版，含客户端 validate 模拟自检）
-├── keygen/kg_standalone.py      # 注册机（零依赖版，内嵌纯 Python Ed25519）
-├── patch/patch_2113.py          # 特征码补丁器
-├── e2e/activate_auto.py         # UI 自动化全流程（托盘→离线激活→粘码→验证）
-└── docs/
-    ├── analysis.md              # 逆向分析记录（链路 / 定位方法 / 字段约束）
-    ├── 用户使用手册.md           # 面向普通用户：四步激活 + FAQ
-    └── 开发者文档.md             # 面向开发者：架构 / 接口 / 新版本适配
+├── keygen/kg.py            # 注册机（含客户端 validate 模拟自检）
+├── patch/patch_2113.py     # 特征码补丁器
+├── e2e/activate_auto.py    # UI 自动化全流程（托盘→离线激活→粘码→验证）
+├── docs/analysis.md        # 逆向分析记录（定位方法 + 差异点）
 ```
-
-## 文档索引
-
-| 你的身份 | 看哪份 |
-|---|---|
-| 只想用上专业版 | [docs/用户使用手册.md](docs/用户使用手册.md) |
-| 要复现/改代码/适配新版本 | [docs/开发者文档.md](docs/开发者文档.md) |
-| 想知道原理 | [docs/analysis.md](docs/analysis.md) |
 
 ## License
 
@@ -171,9 +159,17 @@ MIT
 
 | 资产 | 说明 |
 |---|---|
-| Snipaste-2.11.3-Pro-Portable.zip | 全套便携包: 已打补丁的 目标程序 + SnipasteKeygen.exe + 用户手册, 解压即用 |
+| Snipaste-2.11.3-Pro-Portable.zip | 全套便携包: 已打补丁的 Snipaste 2.11.3 + SnipasteKeygen.exe + 快速使用说明.txt, 解压即用 |
 | SnipasteKeygen.exe | 免 Python 的注册机单文件(零依赖, 在你的机器上运行生成本机授权码) |
 | Snipaste-2.11.3-x64-patched.exe | 已打补丁的 Snipaste.exe 单文件, 替换官方包同名文件即可 |
 
-三步走: 解压 → 跑 `SnipasteKeygen.exe`（确认末行 `[模拟客户端 validate] = 0 (OK)`）→ Snipaste 托盘菜单
+三步走: 解压 → 跑 \SnipasteKeygen.exe\（确认末行 \[模拟客户端 validate] = 0 (OK)\）→ Snipaste 托盘菜单
+alidate = 0 (OK)) → Snipaste 托盘菜单
 「解锁专业版 → 离线激活」粘贴授权码 → 重启。授权码绑定本机, 换机重跑 keygen。
+
+
+## 致谢
+
+本项目从 [LINUX DO](https://linux.do/) 社区起步，感谢社区佬友的交流与支持。
+
+<a href="https://linux.do/" target="_blank">LINUX DO</a>
