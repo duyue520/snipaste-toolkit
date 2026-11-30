@@ -7,3 +7,5 @@ license_code.txt
 __pycache__/
 *.pyc
 result*.png
+*.exe.new
+*.exe.patched

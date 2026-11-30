@@ -105,7 +105,7 @@ curl.exe -L -o Snipaste-2.11.3-x64.zip https://download.snipaste.com/archives/Sn
 Expand-Archive Snipaste-2.11.3-x64.zip -DestinationPath Snipaste-2.11.3-x64
 
 # 2. 打补丁（自动备份 Snipaste.exe.orig）
-python patch/patch_2113.py   # 内部路径按需修改，或看源码 12 行
+python patch/patch_2113.py "D:\path\to\Snipaste.exe"   # 或省略参数，自动在同级目录查找
 
 # 3. 生成本机授权码（自动读 MachineGuid + 工作组，含客户端模拟自检）
 python keygen/kg.py --name YG --email yg@local.test --devices 3
@@ -153,19 +153,26 @@ python e2e/activate_auto.py
 
 MIT
 
-## 直接下载(免动手)
+## 直接下载（免动手）
 
-到 [Releases](../../releases) 页下载任一:
+到 [Releases](../../releases) 页下载：
 
 | 资产 | 说明 |
 |---|---|
-| Snipaste-2.11.3-Pro-Portable.zip | 全套便携包: 已打补丁的 Snipaste 2.11.3 + SnipasteKeygen.exe + 快速使用说明.txt, 解压即用 |
-| SnipasteKeygen.exe | 免 Python 的注册机单文件(零依赖, 在你的机器上运行生成本机授权码) |
-| Snipaste-2.11.3-x64-patched.exe | 已打补丁的 Snipaste.exe 单文件, 替换官方包同名文件即可 |
+| **Snipaste-2.11.3-Pro-Portable-v2.zip** | **推荐，唯一需要的文件**。一键整合包：已打补丁的 Snipaste + GUI 图形版注册机 + 全部 90 个依赖 DLL + `一键激活.bat` 引导 + `使用说明-必读.md`。解压即用。 |
 
-三步走: 解压 → 跑 \SnipasteKeygen.exe\（确认末行 \[模拟客户端 validate] = 0 (OK)\）→ Snipaste 托盘菜单
-alidate = 0 (OK)) → Snipaste 托盘菜单
-「解锁专业版 → 离线激活」粘贴授权码 → 重启。授权码绑定本机, 换机重跑 keygen。
+> 早期版本曾单独发布 `SnipasteKeygen.exe`（命令行版，双击即闪退）和
+> `Snipaste-2.11.3-x64-patched.exe`（单文件，脱离依赖目录会报找不到 quazip.dll / HOEDOWN.dll）。
+> **这两个文件已下架** —— 它们正是 issue #1 里所有报错的根源。
+
+三步走：
+
+1. 解压整包（**不要**只把 `Snipaste.exe` 拷出来，它需要同目录 90 个 DLL）
+2. 双击 `一键激活.bat` → 在图形注册机里点【生成授权码】→【复制到剪贴板】→ 关闭窗口
+3. Snipaste 托盘图标右键 →「解锁专业版」→ 左下「离线激活」→ Ctrl+V 粘贴 → 激活 → 重启
+
+授权码绑定本机（MachineGuid + 工作组），换机重跑注册机即可。
+详见包内 `使用说明-必读.md`。
 
 
 ## 致谢
