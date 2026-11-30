@@ -159,7 +159,7 @@ MIT
 
 | 资产 | 说明 |
 |---|---|
-| **Snipaste-2.11.3-Pro-Portable-v2.zip** | **推荐，唯一需要的文件**。一键整合包：已打补丁的 Snipaste + GUI 图形版注册机 + 全部 90 个依赖 DLL + `一键激活.bat` 引导 + `使用说明-必读.md`。解压即用。 |
+| **Snipaste-2.11.3-Pro-Portable-v2.zip** | **推荐，唯一需要的文件**。一键整合包：已打补丁的 Snipaste + GUI 图形版注册机 + 23 个根目录 DLL + 17 个插件 DLL + `一键激活.bat` 引导 + `使用说明-必读.md`。解压即用。 |
 
 > 早期版本曾单独发布 `SnipasteKeygen.exe`（命令行版，双击即闪退）和
 > `Snipaste-2.11.3-x64-patched.exe`（单文件，脱离依赖目录会报找不到 quazip.dll / HOEDOWN.dll）。
@@ -167,7 +167,7 @@ MIT
 
 三步走：
 
-1. 解压整包（**不要**只把 `Snipaste.exe` 拷出来，它需要同目录 90 个 DLL）
+1. 解压整包（**不要**只把 `Snipaste.exe` 拷出来，它需要同目录 23 个 DLL 和 plugins 子目录）
 2. 双击 `一键激活.bat` → 在图形注册机里点【生成授权码】→【复制到剪贴板】→ 关闭窗口
 3. Snipaste 托盘图标右键 →「解锁专业版」→ 左下「离线激活」→ Ctrl+V 粘贴 → 激活 → 重启
 
